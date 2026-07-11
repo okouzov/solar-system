@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Orrery — Solar System Simulation</title>
+  <link rel="stylesheet" href="style.css" />
+  <script type="importmap">
+    {
+      "imports": {
+        "three": "./vendor/three/three.module.js",
+        "three/addons/": "./vendor/three/addons/"
+      }
+    }
+  </script>
+</head>
+<body>
+  <canvas id="scene"></canvas>
+
+  <div id="hud">
+    <!-- Top bar -->
+    <header id="topbar">
+      <div class="panel brand">
+        <div class="brand-mark">✦</div>
+        <div class="brand-text">
+          <h1>ORRERY</h1>
+          <span>Solar System Simulation</span>
+        </div>
+      </div>
+      <div class="panel datebox">
+        <div id="sim-date">—</div>
+        <div id="sim-clock">—</div>
+      </div>
+      <div class="panel toggles">
+        <button class="toggle active" id="tgl-orbits" title="Toggle orbit paths">Orbits</button>
+        <button class="toggle active" id="tgl-labels" title="Toggle labels">Labels</button>
+        <button class="toggle active" id="tgl-belt" title="Toggle asteroid belt">Belt</button>
+      </div>
+    </header>
+
+    <!-- Planet navigator -->
+    <nav id="nav" class="panel">
+      <div class="nav-title">Bodies</div>
+      <div id="nav-list"></div>
+      <button id="btn-free" class="nav-item free">
+        <span class="dot" style="background:linear-gradient(135deg,#7dd3fc,#c084fc)"></span>
+        Free camera
+      </button>
+    </nav>
+
+    <!-- Info card -->
+    <aside id="info" class="panel hidden">
+      <button id="info-close" title="Close">×</button>
+      <div class="info-head">
+        <span id="info-dot" class="dot"></span>
+        <h2 id="info-name">—</h2>
+        <span id="info-kind">planet</span>
+      </div>
+      <p id="info-blurb"></p>
+      <div class="info-grid" id="info-grid"></div>
+    </aside>
+
+    <!-- Time dock -->
+    <footer id="timedock" class="panel">
+      <button id="btn-play" class="play" title="Play / pause (Space)">
+        <svg id="ic-pause" viewBox="0 0 24 24"><rect x="6" y="5" width="4" height="14" rx="1.2"/><rect x="14" y="5" width="4" height="14" rx="1.2"/></svg>
+        <svg id="ic-play" viewBox="0 0 24 24" style="display:none"><path d="M8 5.5v13a1 1 0 0 0 1.52.86l10.2-6.5a1 1 0 0 0 0-1.7L9.52 4.63A1 1 0 0 0 8 5.5z"/></svg>
+      </button>
+      <div class="slider-wrap">
+        <div class="slider-top">
+          <span class="slider-label">Time flow</span>
+          <span id="speed-readout">—</span>
+        </div>
+        <input type="range" id="speed" min="0" max="1000" value="0" />
+        <div class="presets">
+          <button data-dps="0.0000115741">Real time</button>
+          <button data-dps="0.0416667">1 hr/s</button>
+          <button data-dps="1" class="active">1 day/s</button>
+          <button data-dps="7">1 wk/s</button>
+          <button data-dps="30.44">1 mo/s</button>
+          <button data-dps="365.25">1 yr/s</button>
+        </div>
+      </div>
+    </footer>
+
+    <div id="hint">Drag to orbit &nbsp;·&nbsp; Scroll to zoom &nbsp;·&nbsp; Click a planet to follow it</div>
+    <div id="labels"></div>
+  </div>
+
+  <script type="module" src="main.js"></script>
+</body>
+</html>
